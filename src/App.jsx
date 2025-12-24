@@ -1,10 +1,33 @@
+import { Provider } from "react-redux"
+import Body from "./components/Body"
+import Header from "./components/Header"
+import store from "./utils/store.js"
+import { createBrowserRouter, RouterProvider } from "react-router-dom"
+import MainContainer from "./components/MainContainer.jsx"
+import WatchPage from "./components/WatchPage.jsx"
+
 function App() {
   
-
+  const appRouter = createBrowserRouter([{
+    path: "/",
+    element: <Body />,
+    children:[{
+      path: "/",
+      element: <MainContainer />
+    },
+    {
+      path: "watch",
+      element: <WatchPage />
+    }
+    ],
+  }])
   return (
+    <Provider store={store}>
     <>
-      <div>Hello Tubemate App</div>
+      <Header />
+      <RouterProvider router={appRouter} />
     </>
+    </Provider>
   )
 }
 
